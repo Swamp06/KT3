@@ -12,7 +12,7 @@ const movieSchema = new mongoose.Schema({
         trim: true
     },
     poster:{
-        type:String ,
+        type: Object ,
         required: true,
         trim: true,
     },

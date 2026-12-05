@@ -30,8 +30,8 @@ export default new class movieController{
                 fileName = await fileService.saveFile(req.files.poster);
             }
 
-            const {title, description, genre, year, userId} = req.body
-            const movie = await Movie.create({title, description, genre, year, userId , poster:fileName})
+            const {title, description, genre, year, userId , poster} = req.body
+            const movie = await Movie.create({title, description, genre, year, userId , poster: poster})
             res.json(movie)
         } catch (error) {
             console.log("Ошибка при добавлении фильма: " + error);

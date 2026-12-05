@@ -6,9 +6,9 @@ export const movieRouter = Router()
 
 movieRouter.get("/getmovies" , movieController.getMovies)
 movieRouter.get("/getmovie/:id" , movieController.getMovie)
-movieRouter.post("/addmovie" ,auth.authUser, movieController.addMovie)
-movieRouter.delete("/deletemovie/:id" ,auth.authUser, movieController.deleteMovie)
-movieRouter.patch("/updatemovie/:id" ,auth.authUser, movieController.updateMovie)
+movieRouter.post("/addmovie" , movieController.addMovie)
+movieRouter.delete("/deletemovie/:id" , movieController.deleteMovie)
+movieRouter.patch("/updatemovie/:id" , movieController.updateMovie)
 
 
  
