@@ -1,4 +1,5 @@
 import Movie from "../models/Movie.js";
+import fileService from "../services/fileService.js";
 
 export default new class movieController{
     async getMovies(req , res){
@@ -23,8 +24,14 @@ export default new class movieController{
     }
     async addMovie(req,res){
         try {
-            const {title, description, poster, genre, year, userId} = req.body
-            const movie = await Movie.create({title, description, poster, genre, year, userId})
+            let fileName = null;
+
+            if (req.files && req.files.poster) {
+                fileName = await fileService.saveFile(req.files.poster);
+            }
+
+            const {title, description, genre, year, userId} = req.body
+            const movie = await Movie.create({title, description, genre, year, userId , poster:fileName})
             res.json(movie)
         } catch (error) {
             console.log("Ошибка при добавлении фильма: " + error);

@@ -1,9 +1,9 @@
 import bcrypt from "bcrypt"
 
-SALT_ROUNDS = 10
+const SALT_ROUNDS = 10
 
 export default new class passwordService{
-    async hashPassword(password , SALT_ROUNDS){
+    async hashPassword(password){        
         return bcrypt.hash(password, SALT_ROUNDS)
     }
 

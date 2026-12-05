@@ -1,13 +1,14 @@
 import { Router } from "express";
 import movieController from "../controllers/movieController.js";
+import auth from "../middleware/auth.js";
 
-const movieRouter = Router()
+export const movieRouter = Router()
 
 movieRouter.get("/getmovies" , movieController.getMovies)
 movieRouter.get("/getmovie/:id" , movieController.getMovie)
-movieRouter.post("/addmovie" , movieController.addMovie)
-movieRouter.delete("/deletemovie/:id" , movieController.deleteMovie)
-movieRouter.patch("/updatemovie/:id" , movieController.updateMovie)
+movieRouter.post("/addmovie" ,auth.authUser, movieController.addMovie)
+movieRouter.delete("/deletemovie/:id" ,auth.authUser, movieController.deleteMovie)
+movieRouter.patch("/updatemovie/:id" ,auth.authUser, movieController.updateMovie)
 
 
-export default movieRouter
+ 
